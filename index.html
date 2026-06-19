@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BeatMyTrip | Compare Travel Quotes & Get a Better Deal</title>
+    <meta
+      name="description"
+      content="Upload any flight, hotel, holiday package, or activity quote from an OTA or travel agent. BeatMyTrip's travel experts compare it and try to beat your price for free."
+    />
+    <meta
+      name="keywords"
+      content="BeatMyTrip, beat my trip, travel quote comparison, beat flight price, beat hotel price, holiday package deals, travel agent quote, OTA price comparison"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#11100f" />
+    <link rel="canonical" href="https://beatmytrip.com/" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://beatmytrip.com/" />
+    <meta property="og:title" content="BeatMyTrip | Found a Better Travel Deal? We'll Beat It" />
+    <meta
+      property="og:description"
+      content="Share your best travel quote for flights, hotels, packages, or activities. BeatMyTrip checks the final price and tries to get you a better deal."
+    />
+    <meta property="og:image" content="https://beatmytrip.com/assets/og-beatmytrip.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="BeatMyTrip" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BeatMyTrip | Compare Travel Quotes & Save" />
+    <meta
+      name="twitter:description"
+      content="Upload your OTA or travel agent quote and let experienced travel experts try to beat the price."
+    />
+    <meta name="twitter:image" content="https://beatmytrip.com/assets/og-beatmytrip.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="assets/hero-clean.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TravelAgency",
+            "@id": "https://beatmytrip.com/#travelagency",
+            "name": "BeatMyTrip",
+            "url": "https://beatmytrip.com/",
+            "logo": "https://beatmytrip.com/assets/header-logo.png",
+            "image": "https://beatmytrip.com/assets/og-beatmytrip.png",
+            "slogan": "Bring us your best. We'll do better.",
+            "description": "BeatMyTrip helps travellers compare quotes from OTAs and travel agents for flights, hotels, holiday packages, tours, and activities, then tries to beat the quoted price.",
+            "areaServed": "IN",
+            "parentOrganization": {
+              "@type": "Organization",
+              "name": "Rhea Travels",
+              "logo": "https://beatmytrip.com/assets/rhea-travels-logo.png"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.8",
+              "reviewCount": "250"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://beatmytrip.com/#service",
+            "name": "Travel quote comparison and price beating service",
+            "serviceType": "Travel deal comparison",
+            "provider": {
+              "@id": "https://beatmytrip.com/#travelagency"
+            },
+            "areaServed": "IN",
+            "description": "Upload a screenshot, PDF, booking link, or travel quote and BeatMyTrip checks whether experienced travel agents can offer a better price.",
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Travel quote categories",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Flight fare comparison"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Hotel rate comparison"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Holiday package quote comparison"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Tours and activities quote comparison"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://beatmytrip.com/#faq-schema",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What quotes can I send to BeatMyTrip?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can send flight, hotel, holiday package, tour, or activity quotes from OTAs, booking websites, or other travel agents."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does BeatMyTrip charge to compare my travel quote?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. You can share your quote for free, and BeatMyTrip will try to find a better price."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What details should I include with my travel quote?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Share the final payable price, taxes, dates, passengers or guests, destination, fare or room type, inclusions, cancellation rules, and the screenshot or booking link."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="beatmytrip home">
+        <img src="assets/header-logo.png" alt="beatmytrip" />
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#deals">Deals</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#about">About Us</a>
+      </nav>
+      <a class="whatsapp-button" href="https://wa.me/918240085250?text=Hi%20BeatMyTrip%2C%20I%20want%20to%20share%20a%20travel%20quote." aria-label="Chat on WhatsApp">
+        <span aria-hidden="true">☏</span>
+        Chat on WhatsApp
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="hero-copy">
+            <h1 id="hero-title">Found a better deal? <span>We'll beat it.</span></h1>
+            <p>
+              Share your best flight, hotel, holiday package, or activity quote from any
+              OTA or travel agent. Our experts compare the final price and try to find you
+              a better one, for free.
+            </p>
+
+            <div class="promise-row" aria-label="Beatmytrip guarantees">
+              <div>
+                <span class="mini-icon">◇</span>
+                <strong>Best Price Guarantee</strong>
+                <small>Flights, hotels, packages, and activities</small>
+              </div>
+              <div>
+                <span class="mini-icon">▣</span>
+                <strong>No Hidden Charges</strong>
+                <small>100% transparent</small>
+              </div>
+              <div>
+                <span class="mini-icon">☏</span>
+                <strong>24x7 Expert Support</strong>
+                <small>Real people, real help</small>
+              </div>
+            </div>
+          </div>
+
+          <aside class="price-float" aria-label="Example better price">
+            <div class="price-brand">
+              <img class="price-logo" src="assets/header-logo.png" alt="BeatMyTrip" />
+            </div>
+            <p>Your Best Price</p>
+            <del>₹ 52,800</del>
+            <hr />
+            <p>Our Price</p>
+            <strong>₹ 47,500</strong>
+            <div class="save-box">
+              <small>You Save</small>
+              <b>₹ 5,300</b>
+              <span>on your Bali trip!</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="deal-card" aria-labelledby="deal-title">
+        <h2 id="deal-title">Get a Better Deal Now</h2>
+        <p class="deal-subtitle">Submit your quote, our Rhea Travels experts review it, and your better price is shared on WhatsApp.</p>
+        <form id="quote-form" action="/api/quotes" method="post">
+          <div class="quote-tabs" role="tablist" aria-label="Quote submission options">
+            <button type="button" class="active" data-quote-tab="upload" aria-selected="true">↥ Upload Quote</button>
+            <button type="button" data-quote-tab="link" aria-selected="false">🔗 Paste Booking Link</button>
+            <button type="button" data-quote-tab="details" aria-selected="false">✎ Enter Details</button>
+          </div>
+
+          <label class="drop-zone quote-panel active" data-quote-panel="upload">
+            <input type="file" name="quote_screenshot" accept="image/*,.pdf" />
+            <span class="cloud">☁</span>
+            <strong>Upload Screenshot / PDF</strong>
+            <small>Drag and drop or click to upload<br />(JPG, PNG, PDF up to 10MB)</small>
+          </label>
+
+          <div class="quote-panel link-panel" data-quote-panel="link" hidden>
+            <label>
+              <span>Booking Link</span>
+              <input
+                type="url"
+                name="booking_link"
+                placeholder="Paste your OTA, airline, hotel, or agent quote link"
+              />
+            </label>
+            <small>Paste the public quote or booking page link. If it needs login access, upload a screenshot instead.</small>
+          </div>
+
+          <div class="quote-panel details-panel" data-quote-panel="details" hidden>
+            <label>
+              <span>Travel Details</span>
+              <textarea
+                name="travel_details"
+                rows="8"
+                placeholder="Tell us destination, dates, number of travellers or guests, current quote amount, hotel or airline name, inclusions, and cancellation rules."
+              ></textarea>
+            </label>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              <span>What are you booking?</span>
+              <select name="trip_category" required>
+                <option value="">Select category</option>
+                <option value="Flight tickets">Flight tickets</option>
+                <option value="Hotel">Hotel</option>
+                <option value="Packages">Packages</option>
+                <option value="Tour activities">Tour activities</option>
+              </select>
+            </label>
+            <label>
+              <span>Your Name</span>
+              <input type="text" name="name" autocomplete="name" placeholder="Your Name" required />
+            </label>
+            <label>
+              <span>WhatsApp Number</span>
+              <div class="phone-field">
+                <b>+91</b>
+                <input type="tel" name="whatsapp" autocomplete="tel" placeholder="Enter number" required />
+              </div>
+            </label>
+            <label>
+              <span>Email <em>(optional)</em></span>
+              <input type="email" name="email" autocomplete="email" placeholder="you@example.com" />
+            </label>
+            <button type="submit">Get My Better Price <span>→</span></button>
+          </div>
+
+          <div class="form-flow" aria-label="What happens after submission">
+            <span>1. Submit quote</span>
+            <span>2. Expert reviews</span>
+            <span>3. Better price on WhatsApp</span>
+          </div>
+
+          <p class="safe-note">▣ We only use your screenshot or booking details to verify and compare your quote. Your details are 100% safe and secure.</p>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="deals" class="savings" aria-labelledby="deals-title">
+        <h2 id="deals-title">Travel Quote Savings for Popular Destinations</h2>
+        <p class="section-intro">
+          Example savings from comparing OTA prices with BeatMyTrip travel expert rates.
+        </p>
+        <div class="deal-grid">
+          <article style="--place-image: url('assets/bali.png')">
+            <h3>Bali, Indonesia</h3>
+            <small>Your Best Price</small>
+            <del>₹ 52,800</del>
+            <span>Our Price</span>
+            <strong>₹ 47,500</strong>
+            <b>You Save<br />₹ 5,300</b>
+          </article>
+          <article style="--place-image: url('assets/bangkok.png')">
+            <h3>Bangkok, Thailand</h3>
+            <small>Your Best Price</small>
+            <del>₹ 34,800</del>
+            <span>Our Price</span>
+            <strong>₹ 31,200</strong>
+            <b>You Save<br />₹ 3,600</b>
+          </article>
+          <article style="--place-image: url('assets/dubai.png')">
+            <h3>Dubai, UAE</h3>
+            <small>Your Best Price</small>
+            <del>₹ 29,000</del>
+            <span>Our Price</span>
+            <strong>₹ 25,200</strong>
+            <b>You Save<br />₹ 3,800</b>
+          </article>
+          <article style="--place-image: url('assets/singapore.png')">
+            <h3>Singapore</h3>
+            <small>Your Best Price</small>
+            <del>₹ 41,100</del>
+            <span>Our Price</span>
+            <strong>₹ 36,500</strong>
+            <b>You Save<br />₹ 4,600</b>
+          </article>
+          <article style="--place-image: url('assets/maldives.png')">
+            <h3>Maldives</h3>
+            <small>Your Best Price</small>
+            <del>₹ 71,000</del>
+            <span>Our Price</span>
+            <strong>₹ 64,000</strong>
+            <b>You Save<br />₹ 7,000</b>
+          </article>
+        </div>
+        <p class="traveller-note">★ Over 2,500+ travellers saved on their trips with BeatMyTrip!</p>
+      </section>
+
+      <section id="reviews" class="trust-band" aria-labelledby="reviews-title">
+        <div class="travel-partner">
+          <span>Powered by</span>
+          <img class="rhea-logo" src="assets/rhea-travels-logo.png" alt="Rhea Travels logo" />
+          <h2 id="reviews-title">Rhea Travels</h2>
+          <p>Trusted travel partner since 2013.</p>
+          <p class="trust-copy">BeatMyTrip is supported by Rhea Travels' experienced team for quote checks, fare comparisons, and booking support.</p>
+          <div class="stats">
+            <span>10+ Years<br />of Experience</span>
+            <span>10,000+<br />Happy Travellers</span>
+            <span>IATA<br />Affiliated</span>
+            <span>100% Secure<br />Bookings</span>
+          </div>
+        </div>
+        <div class="rating">
+          <h3>Google <span>★★★★★</span></h3>
+          <strong>4.8/5</strong>
+          <p>Based on 250+ Google Reviews</p>
+          <div class="faces" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <blockquote>
+          “BeatMyTrip saved us ₹6,200 on our Europe trip. Super quick response and amazing service!”
+          <cite>Neha & Arjun, Mumbai</cite>
+        </blockquote>
+      </section>
+
+      <section id="how-it-works" class="how-section" aria-labelledby="how-title">
+        <h2 id="how-title">How BeatMyTrip Compares and Beats Travel Quotes</h2>
+        <div class="workflow">
+          <article>
+            <span>☁</span>
+            <h3>1. Share Your Quote</h3>
+            <p>Upload screenshot, PDF, or paste the booking link.</p>
+          </article>
+          <article>
+            <span>♙</span>
+            <h3>2. We Analyze</h3>
+            <p>Our travel experts and AI engine analyze the best options.</p>
+          </article>
+          <article>
+            <span>◇</span>
+            <h3>3. Get a Better Deal</h3>
+            <p>Receive a better price on WhatsApp or email.</p>
+          </article>
+          <article>
+            <span>✈</span>
+            <h3>4. Book & Enjoy</h3>
+            <p>Book with us and enjoy your trip at the best price.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="why-us" class="why-strip">
+        <article>
+          <h2>Why Choose BeatMyTrip for Travel Price Comparison?</h2>
+          <p>
+            We compare final payable rates, taxes, inclusions, cancellation policies, baggage,
+            room categories, transfers, and support quality before calling a quote better.
+          </p>
+        </article>
+        <article id="faq" class="faq-card">
+          <h2>BeatMyTrip FAQ</h2>
+          <details open>
+            <summary>What travel quotes can I send?</summary>
+            <p>
+              Send any valid OTA or travel-agent quote for flights, hotels, holiday packages,
+              tours, or activities. Screenshots, PDFs, booking links, and typed details all help.
+            </p>
+          </details>
+          <details>
+            <summary>Is the quote comparison free?</summary>
+            <p>
+              Yes. Share your current best price for free. If we can beat it, we will send the
+              improved option with clear inclusions and booking support.
+            </p>
+          </details>
+          <details>
+            <summary>What details should the screenshot show?</summary>
+            <p>
+              The final payable price, taxes, dates, destination, passenger or guest count,
+              airline or hotel name, fare or room type, inclusions, and cancellation rules.
+            </p>
+          </details>
+          <details>
+            <summary>How quickly will I get a response?</summary>
+            <p>
+              We aim to respond as quickly as possible on WhatsApp. Clear screenshots and complete
+              travel details help our team check your quote faster.
+            </p>
+          </details>
+          <details>
+            <summary>Will the cheaper quote include the same benefits?</summary>
+            <p>
+              We compare the final payable price along with baggage, room category, inclusions,
+              cancellation rules, taxes, transfers, and support before recommending an option.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+
+    <footer id="about" class="sticky-footer">
+      <div>
+        <strong>☏ Prefer talking?</strong>
+        <span>Chat with our travel experts now!</span>
+      </div>
+      <div class="agent-stack" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div>
+        <strong>Available 24x7 on WhatsApp</strong>
+        <span>Real people, real support</span>
+      </div>
+      <div class="social-links" aria-label="BeatMyTrip social links">
+        <a href="https://www.instagram.com/beatmytrip" target="_blank" rel="noopener noreferrer" aria-label="BeatMyTrip on Instagram">Instagram</a>
+        <a href="https://www.facebook.com/beatmytrip" target="_blank" rel="noopener noreferrer" aria-label="BeatMyTrip on Facebook">Facebook</a>
+        <a href="https://www.linkedin.com/company/beatmytrip" target="_blank" rel="noopener noreferrer" aria-label="BeatMyTrip on LinkedIn">LinkedIn</a>
+      </div>
+      <a class="footer-chat" href="https://wa.me/918240085250?text=Hi%20BeatMyTrip%2C%20I%20want%20help%20with%20a%20travel%20quote.">☏ Chat on WhatsApp</a>
+    </footer>
+    <script>
+      const quoteTabs = document.querySelectorAll("[data-quote-tab]");
+      const quotePanels = document.querySelectorAll("[data-quote-panel]");
+      const quoteForm = document.querySelector("#quote-form");
+      const formStatus = document.querySelector(".form-status");
+      let activeQuoteType = "upload";
+
+      quoteTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const selected = tab.dataset.quoteTab;
+          activeQuoteType = selected;
+
+          quoteTabs.forEach((item) => {
+            const isActive = item === tab;
+            item.classList.toggle("active", isActive);
+            item.setAttribute("aria-selected", String(isActive));
+          });
+
+          quotePanels.forEach((panel) => {
+            const isActive = panel.dataset.quotePanel === selected;
+            panel.classList.toggle("active", isActive);
+            panel.hidden = !isActive;
+          });
+
+          formStatus.textContent = "";
+        });
+      });
+
+      quoteForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const submitButton = quoteForm.querySelector("button[type='submit']");
+        const file = quoteForm.quote_screenshot.files[0];
+        const validationError = getQuoteValidationError(file);
+
+        if (validationError) {
+          formStatus.textContent = validationError;
+          return;
+        }
+
+        const payload = {
+          quoteType: activeQuoteType,
+          tripCategory: quoteForm.trip_category.value,
+          name: quoteForm.name.value.trim(),
+          whatsapp: quoteForm.whatsapp.value.trim(),
+          email: quoteForm.email.value.trim(),
+          bookingLink: quoteForm.booking_link.value.trim(),
+          travelDetails: quoteForm.travel_details.value.trim(),
+          pageUrl: window.location.href,
+        };
+
+        if (file && activeQuoteType === "upload") {
+          payload.file = {
+            name: file.name,
+            type: file.type || "application/octet-stream",
+            data: await fileToBase64(file),
+          };
+        }
+
+        formStatus.textContent = "Sending your quote request...";
+        submitButton.disabled = true;
+
+        try {
+          const response = await fetch("/api/quotes", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const result = await response.json();
+
+          if (!response.ok) {
+            throw new Error(result.error || "Something went wrong.");
+          }
+
+          formStatus.textContent = `Thanks ${payload.name}. Your request ${result.leadId} has been received.`;
+          quoteForm.reset();
+          activeQuoteType = "upload";
+          quoteTabs[0].click();
+        } catch (error) {
+          formStatus.textContent = "Could not submit right now. Please try again or chat on WhatsApp.";
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      function getQuoteValidationError(file) {
+        if (!quoteForm.trip_category.value) {
+          return "Please select what you are booking.";
+        }
+
+        if (activeQuoteType === "upload" && !file) {
+          return "Please upload your quote screenshot or PDF.";
+        }
+
+        if (activeQuoteType === "link" && !quoteForm.booking_link.value.trim()) {
+          return "Please paste the booking link you want us to compare.";
+        }
+
+        if (activeQuoteType === "details" && !quoteForm.travel_details.value.trim()) {
+          return "Please enter the travel details you want us to compare.";
+        }
+
+        return "";
+      }
+
+      function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result).split(",")[1]);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+    </script>
+  </body>
+</html>
