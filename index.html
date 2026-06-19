@@ -227,9 +227,9 @@
 
           <label class="drop-zone quote-panel active" data-quote-panel="upload">
             <input type="file" name="quote_screenshot" accept="image/*,.pdf" />
-            <span class="cloud">☁</span>
-            <strong>Upload Screenshot / PDF</strong>
-            <small>Drag and drop or click to upload<br />(JPG, PNG, PDF up to 10MB)</small>
+            <span class="cloud" data-upload-icon>☁</span>
+            <strong data-upload-title>Upload Screenshot / PDF</strong>
+            <small data-upload-message>Drag and drop or click to upload<br />(JPG, PNG, PDF up to 10MB)</small>
           </label>
 
           <div class="quote-panel link-panel" data-quote-panel="link" hidden>
@@ -278,8 +278,8 @@
               </div>
             </label>
             <label>
-              <span>Email <em>(optional)</em></span>
-              <input type="email" name="email" autocomplete="email" placeholder="you@example.com" />
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
             </label>
             <button type="submit">Get My Better Price <span>→</span></button>
           </div>
@@ -465,12 +465,47 @@
       </div>
       <a class="footer-chat" href="https://wa.me/918240085250?text=Hi%20BeatMyTrip%2C%20I%20want%20help%20with%20a%20travel%20quote.">☏ Chat on WhatsApp</a>
     </footer>
+
+    <div class="success-modal" data-success-modal hidden>
+      <div class="success-dialog" role="dialog" aria-modal="true" aria-labelledby="success-title">
+        <button class="success-close" type="button" data-success-close aria-label="Close confirmation">×</button>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2 id="success-title">Query submitted successfully</h2>
+        <p>
+          Thank you. Our travel experts have received your quote and will contact you on WhatsApp
+          with the best possible offer.
+        </p>
+        <p class="success-ref">Reference ID: <strong data-success-id></strong></p>
+        <button class="success-action" type="button" data-success-close>Done</button>
+      </div>
+    </div>
+
     <script>
       const quoteTabs = document.querySelectorAll("[data-quote-tab]");
       const quotePanels = document.querySelectorAll("[data-quote-panel]");
       const quoteForm = document.querySelector("#quote-form");
       const formStatus = document.querySelector(".form-status");
+      const uploadInput = quoteForm.querySelector("[name='quote_screenshot']");
+      const uploadPanel = document.querySelector("[data-quote-panel='upload']");
+      const uploadIcon = document.querySelector("[data-upload-icon]");
+      const uploadTitle = document.querySelector("[data-upload-title]");
+      const uploadMessage = document.querySelector("[data-upload-message]");
+      const successModal = document.querySelector("[data-success-modal]");
+      const successId = document.querySelector("[data-success-id]");
+      const successCloseButtons = document.querySelectorAll("[data-success-close]");
       let activeQuoteType = "upload";
+
+      successCloseButtons.forEach((button) => {
+        button.addEventListener("click", closeSuccessModal);
+      });
+
+      successModal.addEventListener("click", (event) => {
+        if (event.target === successModal) closeSuccessModal();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !successModal.hidden) closeSuccessModal();
+      });
 
       quoteTabs.forEach((tab) => {
         tab.addEventListener("click", () => {
@@ -491,6 +526,20 @@
 
           formStatus.textContent = "";
         });
+      });
+
+      uploadInput.addEventListener("change", () => {
+        const file = uploadInput.files[0];
+
+        if (!file) {
+          resetUploadMessage();
+          return;
+        }
+
+        uploadPanel.classList.add("has-file");
+        uploadIcon.textContent = "✓";
+        uploadTitle.textContent = "File uploaded";
+        uploadMessage.innerHTML = `${escapeHtml(file.name)}<br />Ready to submit`;
       });
 
       quoteForm.addEventListener("submit", async (event) => {
@@ -538,8 +587,10 @@
             throw new Error(result.error || "Something went wrong.");
           }
 
-          formStatus.textContent = `Thanks ${payload.name}. Your request ${result.leadId} has been received.`;
+          formStatus.textContent = "";
+          showSuccessModal(result.leadId);
           quoteForm.reset();
+          resetUploadMessage();
           activeQuoteType = "upload";
           quoteTabs[0].click();
         } catch (error) {
@@ -549,9 +600,32 @@
         }
       });
 
+      function showSuccessModal(leadId) {
+        successId.textContent = leadId;
+        successModal.hidden = false;
+        document.body.classList.add("modal-open");
+        successModal.querySelector(".success-action").focus();
+      }
+
+      function closeSuccessModal() {
+        successModal.hidden = true;
+        document.body.classList.remove("modal-open");
+      }
+
+      function resetUploadMessage() {
+        uploadPanel.classList.remove("has-file");
+        uploadIcon.textContent = "☁";
+        uploadTitle.textContent = "Upload Screenshot / PDF";
+        uploadMessage.innerHTML = "Drag and drop or click to upload<br />(JPG, PNG, PDF up to 10MB)";
+      }
+
       function getQuoteValidationError(file) {
         if (!quoteForm.trip_category.value) {
           return "Please select what you are booking.";
+        }
+
+        if (!quoteForm.email.value.trim()) {
+          return "Please enter your email so we can send the confirmation.";
         }
 
         if (activeQuoteType === "upload" && !file) {
@@ -576,6 +650,16 @@
           reader.onerror = reject;
           reader.readAsDataURL(file);
         });
+      }
+
+      function escapeHtml(value) {
+        return String(value || "").replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;",
+        }[char]));
       }
     </script>
   </body>

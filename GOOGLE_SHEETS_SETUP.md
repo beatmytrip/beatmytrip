@@ -18,6 +18,17 @@ The backend sends these columns:
 Created At, Lead ID, Quote Type, Trip Category, Name, WhatsApp, Email, Booking Link, Travel Details, Uploaded File, Status, Page URL
 ```
 
+The Apps Script also sends:
+
+- An internal lead notification to `rahul@rheatravels.com`
+- A customer confirmation email to the email entered in the form
+
+To change the internal notification email, edit this line in `google-apps-script.js`:
+
+```js
+const TEAM_EMAIL = "rahul@rheatravels.com";
+```
+
 ## Apps Script Setup
 
 1. Open the Google Sheet.

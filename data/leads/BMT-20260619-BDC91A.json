@@ -1,0 +1,21 @@
+{
+  "leadId": "BMT-20260619-BDC91A",
+  "createdAt": "2026-06-19T12:29:32.647Z",
+  "quoteType": "upload",
+  "tripCategory": "Flight tickets",
+  "name": "rahul",
+  "whatsapp": "jj",
+  "email": "",
+  "bookingLink": "",
+  "travelDetails": "",
+  "pageUrl": "http://127.0.0.1:4173/",
+  "uploadedFile": {
+    "originalName": "Screenshot_2026-06-19_at_1.31.51_PM.png",
+    "storedName": "BMT-20260619-BDC91A.png",
+    "type": "image/png",
+    "size": 65476,
+    "path": "data/uploads/BMT-20260619-BDC91A.png"
+  },
+  "status": "new",
+  "updatedAt": "2026-06-19T12:42:58.596Z"
+}

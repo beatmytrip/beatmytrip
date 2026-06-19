@@ -343,6 +343,17 @@ del {
   cursor: pointer;
 }
 
+.drop-zone.has-file {
+  border-color: rgba(79, 130, 28, 0.55);
+  background: linear-gradient(180deg, #ffffff, #eef7e8);
+}
+
+.drop-zone.has-file .cloud {
+  color: #ffffff;
+  background: var(--green);
+  border-radius: 50%;
+}
+
 .quote-panel[hidden] {
   display: none;
 }
@@ -382,7 +393,11 @@ del {
 }
 
 .cloud {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
   margin-bottom: 8px;
   font-size: 2.8rem;
   line-height: 1;
@@ -860,6 +875,104 @@ blockquote cite {
 .footer-chat {
   color: var(--white);
   background: var(--ink);
+}
+
+.modal-open {
+  overflow: hidden;
+}
+
+.success-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(17, 16, 15, 0.48);
+  backdrop-filter: blur(8px);
+}
+
+.success-modal[hidden] {
+  display: none;
+}
+
+.success-dialog {
+  position: relative;
+  width: min(100%, 440px);
+  padding: 34px 30px 28px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 30px 90px rgba(17, 16, 15, 0.24);
+}
+
+.success-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: var(--muted);
+  background: #f3f4f6;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  margin-bottom: 18px;
+  color: #ffffff;
+  background: var(--green);
+  border-radius: 50%;
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.success-dialog h2 {
+  margin-bottom: 12px;
+  font-size: 1.8rem;
+}
+
+.success-dialog p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.success-ref {
+  padding: 12px;
+  background: #f3f4f6;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.success-ref strong {
+  color: var(--ink);
+}
+
+.success-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 140px;
+  padding: 0 22px;
+  color: #ffffff;
+  background: var(--ink);
+  border: 0;
+  border-radius: 8px;
+  font-weight: 900;
+  cursor: pointer;
 }
 
 @media (max-width: 1050px) {
