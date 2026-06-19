@@ -1,5 +1,6 @@
 const SHEET_NAME = "Leads";
 const TEAM_EMAIL = "rahul@rheatravels.com";
+const DRIVE_FOLDER_ID = "1z1eH5irayA6aRUr7em05trjxy86yGvlo";
 
 function doPost(e) {
   const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
@@ -7,6 +8,13 @@ function doPost(e) {
   const data = JSON.parse(e.postData.contents || "{}");
 
   ensureHeader(sheet);
+
+  let uploadedFileInfo = data.uploadedFile || "";
+
+  if (data.file && data.file.data) {
+    uploadedFileInfo = saveFileToDrive(data.leadId, data.file);
+    data.uploadedFile = uploadedFileInfo;
+  }
 
   sheet.appendRow([
     data.createdAt || new Date().toISOString(),
@@ -18,7 +26,7 @@ function doPost(e) {
     data.email || "",
     data.bookingLink || "",
     data.travelDetails || "",
-    data.uploadedFile || "",
+    uploadedFileInfo,
     data.status || "new",
     data.pageUrl || "",
   ]);
@@ -27,8 +35,26 @@ function doPost(e) {
   sendCustomerConfirmation(data);
 
   return ContentService
-    .createTextOutput(JSON.stringify({ ok: true }))
+    .createTextOutput(JSON.stringify({ ok: true, uploadedFile: uploadedFileInfo }))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function saveFileToDrive(leadId, file) {
+  try {
+    const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
+    const decoded = Utilities.base64Decode(file.data);
+    const safeName = String(file.name || "upload").replace(/[^\w.\- ]/g, "_");
+    const blob = Utilities.newBlob(
+      decoded,
+      file.type || "application/octet-stream",
+      `${leadId}-${safeName}`
+    );
+    const driveFile = folder.createFile(blob);
+    driveFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    return driveFile.getUrl();
+  } catch (err) {
+    return "Upload failed: " + err.message;
+  }
 }
 
 function sendTeamNotification(data) {
@@ -95,4 +121,11 @@ function ensureHeader(sheet) {
     "Status",
     "Page URL",
   ]);
+}
+
+function testWrite() {
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = getOrCreateSheet(spreadsheet);
+  ensureHeader(sheet);
+  sheet.appendRow(["TEST", "TEST123", "test", "test", "Test Name", "1234567890", "", "", "", "", "new", ""]);
 }

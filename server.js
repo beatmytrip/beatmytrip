@@ -4,7 +4,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 const PORT = Number(process.env.PORT || 4173);
-const GOOGLE_SHEETS_WEBHOOK_URL = process.env.GOOGLE_SHEETS_WEBHOOK_URL || "";
+const GOOGLE_SHEETS_WEBHOOK_URL = process.env.GOOGLE_SHEETS_WEBHOOK_URL || "https://script.google.com/macros/s/AKfycbzZi2ElMyeZ6z1oOHAdvGiy9KQfl6UGXwezGAYRGkM7bg7_eMHWlkFLeJ61ZwtlJNNn/exec";
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "BeatMyTrip@2026";
 const SESSION_COOKIE = "bmt_admin_session";
 const PUBLIC_DIR = __dirname;
@@ -135,7 +135,7 @@ async function handleQuoteRequest(req, res) {
 
   fs.writeFileSync(path.join(LEADS_DIR, `${leadId}.json`), JSON.stringify(lead, null, 2));
   appendLeadIndex(lead);
-  const sheetSynced = await appendLeadToGoogleSheet(lead);
+  const sheetSynced = await appendLeadToGoogleSheet(lead, body.file);
 
   sendJson(res, 201, { ok: true, leadId, sheetSynced });
 }
@@ -184,7 +184,7 @@ function appendLeadIndex(lead) {
   fs.appendFileSync(indexPath, `${row}\n`);
 }
 
-async function appendLeadToGoogleSheet(lead) {
+async function appendLeadToGoogleSheet(lead, file) {
   if (!GOOGLE_SHEETS_WEBHOOK_URL) {
     return false;
   }
@@ -203,6 +203,11 @@ async function appendLeadToGoogleSheet(lead) {
       bookingLink: lead.bookingLink,
       travelDetails: lead.travelDetails,
       uploadedFile: lead.uploadedFile ? lead.uploadedFile.path : "",
+      file: file && file.data ? {
+        name: file.name || (lead.uploadedFile ? lead.uploadedFile.originalName : "quote-file"),
+        type: file.type || (lead.uploadedFile ? lead.uploadedFile.type : "application/octet-stream"),
+        data: file.data,
+      } : null,
       status: lead.status,
       pageUrl: lead.pageUrl,
     }),
